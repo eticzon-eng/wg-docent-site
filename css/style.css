@@ -112,25 +112,31 @@ a {
 }
 
 .site-nav a.nav-linktree {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   padding: 0.42rem 0.95rem;
-  border: 1px solid var(--ink);
+  border: 1px solid #000;
   border-radius: 999px;
-  background: var(--paper-deep);
-  color: var(--ink);
+  background: #43E660;
+  color: #000;
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
 }
 
-.site-nav a.nav-linktree:hover,
-.site-nav a.nav-linktree:focus-visible {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
+.site-nav a.nav-linktree svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  display: block;
+  flex-shrink: 0;
 }
 
-.footer-linktree {
-  font-weight: 700;
+.site-nav a.nav-linktree:hover,
+.site-nav a.nav-linktree:focus-visible {
+  background: #2ed955;
+  color: #000;
+  border-color: #000;
 }
 
 .launch-banner {
@@ -1419,6 +1425,38 @@ a {
 
 .site-footer a:hover {
   color: var(--ink);
+}
+
+.site-footer a.footer-linktree {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.18rem 0.62rem;
+  border: 1px solid #000;
+  border-radius: 999px;
+  background: #43E660;
+  color: #000;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.site-footer a.footer-linktree svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  display: block;
+  flex-shrink: 0;
+}
+
+.site-footer a.footer-linktree:hover,
+.site-footer a.footer-linktree:focus-visible {
+  background: #2ed955;
+  color: #000;
+  border-color: #000;
 }
 
 .footer-inner {
