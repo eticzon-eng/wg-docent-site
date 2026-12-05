@@ -761,17 +761,24 @@ a {
     "logo logo";
   gap: 1.25rem 2.4rem;
   align-items: center;
-  background: #e0cfbd;
+  background: #c5d4de;
   padding: 2rem 2.2rem 1.5rem;
 }
 
 .launch-cover {
   grid-area: cover;
   width: 220px;
+  max-width: 100%;
   justify-self: center;
   border-radius: 16px;
   background: white;
   box-shadow: 0 14px 32px rgba(26, 26, 26, 0.12);
+}
+
+.launch-copy,
+.launch-logo {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .launch-copy {
@@ -810,14 +817,39 @@ a {
   line-height: 1.45;
 }
 
+.launch-synopsis {
+  margin: 1rem auto 0;
+  max-width: 38rem;
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
 .launch-formats {
   margin: 1.15rem 0 0;
+  max-width: 100%;
   font-family: "Helvetica Neue", Arial, sans-serif;
-  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-size: clamp(0.92rem, 1.45vw, 1.12rem);
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   line-height: 1.45;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.45rem;
+  row-gap: 0.15rem;
+}
+
+.launch-fact {
+  text-align: center;
+}
+
+.launch-date {
+  white-space: nowrap;
+}
+
+.launch-fact + .launch-fact::before {
+  content: "· ";
 }
 
 .launch-formats a {
@@ -847,7 +879,7 @@ a {
 }
 
 .preorder-actions {
-  justify-content: center;
+  justify-content: flex-start;
   margin-top: 1.15rem;
   margin-bottom: 0.5rem;
 }
