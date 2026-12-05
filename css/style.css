@@ -963,6 +963,202 @@ a {
   max-width: 38rem;
 }
 
+.home-shops {
+  padding: 3.5rem 0 3.75rem;
+}
+
+.home-shops-header .lead {
+  max-width: 48rem;
+  margin: 0;
+}
+
+.shops-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+  align-items: stretch;
+}
+
+.shop-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.shop-card-tiktok {
+  color: #faf8f4;
+  background:
+    linear-gradient(#161616, #161616) padding-box,
+    linear-gradient(120deg, #25f4ee, #fe2c55) border-box;
+  border: 2px solid transparent;
+}
+
+.shop-card-etsy {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.shop-card-media {
+  padding: 1rem 1rem 0;
+}
+
+.shop-card-media img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.shop-card-tiktok .shop-card-media img {
+  object-position: center 16%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.shop-card-etsy .shop-card-media img {
+  object-position: center 68%;
+  border: 1px solid var(--line);
+}
+
+.shop-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.35rem 1.4rem;
+}
+
+.shop-card-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin: 0 0 0.45rem;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.shop-card-kicker svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.shop-card-tiktok .shop-card-kicker {
+  color: #7ef6f2;
+}
+
+.shop-card-etsy .shop-card-kicker {
+  color: #b8440c;
+}
+
+.shop-card-etsy .shop-card-kicker svg {
+  color: #f1641e;
+}
+
+.shop-card-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.shop-card-heading h2 {
+  margin: 0;
+  font-size: 1.65rem;
+  line-height: 1.15;
+}
+
+.shop-card-pill {
+  display: inline-block;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(37, 244, 238, 0.14);
+  border: 1px solid rgba(126, 246, 242, 0.42);
+  color: #7ef6f2;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.shop-card-price {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.shop-card-meta {
+  margin: 0.45rem 0 0.7rem;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.86rem;
+}
+
+.shop-card-tiktok .shop-card-meta {
+  color: rgba(250, 248, 244, 0.76);
+}
+
+.shop-card-etsy .shop-card-meta {
+  color: var(--muted);
+}
+
+.shop-card-desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.shop-card-tiktok .shop-card-desc {
+  color: rgba(250, 248, 244, 0.92);
+}
+
+.shop-card-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.shop-card-etsy .shop-banner-etsy {
+  border: 1px solid #d4a63a;
+  box-shadow: 0 4px 12px rgba(26, 26, 26, 0.12);
+}
+
+.shop-card-secondary-link {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-underline-offset: 0.18em;
+}
+
+.shop-card-tiktok .shop-card-secondary-link {
+  color: rgba(250, 248, 244, 0.82);
+}
+
+.shop-card-tiktok .shop-card-secondary-link:hover,
+.shop-card-tiktok .shop-card-secondary-link:focus-visible {
+  color: #7ef6f2;
+}
+
+.shop-card-etsy .shop-card-secondary-link {
+  color: var(--muted);
+}
+
+.shop-card-etsy .shop-card-secondary-link:hover,
+.shop-card-etsy .shop-card-secondary-link:focus-visible {
+  color: var(--ink);
+}
+
 .button-row {
   display: flex;
   flex-wrap: wrap;
@@ -1846,8 +2042,23 @@ a {
 
   .hero-grid,
   .two-col,
-  .feature-grid {
+  .feature-grid,
+  .shops-grid {
     grid-template-columns: 1fr;
+  }
+
+  .home-shops {
+    padding: 2.5rem 0 2.75rem;
+  }
+
+  .shop-card-body {
+    padding: 1rem 1.1rem 1.25rem;
+  }
+
+  .shop-card-actions .shop-banner-tiktok,
+  .shop-card-actions .shop-banner-etsy {
+    width: 100%;
+    justify-content: center;
   }
 
   .hero-grid > .button-row,
