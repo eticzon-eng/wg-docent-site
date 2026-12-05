@@ -1267,44 +1267,51 @@ a {
   font-size: 1.15rem;
 }
 
-.about-card {
-  background: #e8c8b8;
-  border-color: #d3ad9a;
-  box-shadow: var(--shadow);
-  padding: 2.25rem 2rem;
-  text-align: center;
-}
-
-.about-card-logo {
-  width: min(100%, 420px);
-  height: auto;
-  margin: 0 auto 1.35rem;
-}
-
-.about-card-copy {
-  margin: 0 auto;
-  max-width: 28rem;
-  font-size: 1rem;
-  line-height: 1.55;
-  color: var(--ink);
-}
-
-.about-card-actions {
-  margin-top: 1.35rem;
-  display: flex;
-  justify-content: center;
-}
-
-.about-card .button-primary:hover,
-.about-card .button-primary:focus-visible {
-  background: #000;
-  border-color: #000;
-}
-
 .two-col {
   grid-template-columns: 0.9fr 1.1fr;
   align-items: center;
   gap: 2rem;
+}
+
+.two-col.about-hero-grid {
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.82fr);
+  gap: 2.25rem;
+}
+
+.about-button-row {
+  gap: 0.65rem;
+}
+
+.about-button-row .button {
+  padding: 0.75rem 1.05rem;
+  font-size: 0.94rem;
+  white-space: nowrap;
+}
+
+.about-card {
+  background: #e8c8b8;
+  border-color: #d3ad9a;
+  box-shadow: var(--shadow);
+  padding: 1.85rem 1.65rem;
+  text-align: center;
+}
+
+.about-card-logo {
+  width: min(100%, 310px);
+  height: auto;
+  margin: 0 auto 1.05rem;
+}
+
+.about-card-copy {
+  margin: 0 auto;
+  max-width: 21rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.about-card-copy em {
+  white-space: nowrap;
 }
 
 .gallery {
@@ -2097,6 +2104,7 @@ a {
 
   .hero-grid,
   .two-col,
+  .two-col.about-hero-grid,
   .feature-grid,
   .shops-grid {
     grid-template-columns: 1fr;
