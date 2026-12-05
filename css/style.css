@@ -969,11 +969,13 @@ a {
 
 .hero h1.cover-title {
   font-family: "M PLUS Rounded 1c", "Arial Rounded MT Bold", "Nunito", sans-serif;
-  font-weight: 700;
+  font-weight: 800;
   font-size: clamp(2.15rem, 4.6vw, 3.65rem);
-  line-height: 1.2;
-  letter-spacing: 0.015em;
+  line-height: 1.32;
+  letter-spacing: 0.025em;
+  color: #0a0a0a;
   margin: 0 0 1.05rem;
+  padding-bottom: 0.28em;
 }
 
 .cover-word {
