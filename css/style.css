@@ -967,6 +967,25 @@ a {
   padding: 3.5rem 0 3.75rem;
 }
 
+.hero h1.cover-title {
+  font-family: "M PLUS Rounded 1c", "Arial Rounded MT Bold", "Nunito", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.15rem, 4.6vw, 3.65rem);
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+  margin: 0 0 1.05rem;
+}
+
+.cover-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.cover-ch {
+  display: inline-block;
+  transform: translateY(var(--y, 0));
+}
+
 .home-shops-header .lead {
   max-width: 48rem;
   margin: 0;
