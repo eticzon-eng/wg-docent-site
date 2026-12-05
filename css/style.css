@@ -1267,6 +1267,40 @@ a {
   font-size: 1.15rem;
 }
 
+.about-card {
+  background: #e8c8b8;
+  border-color: #d3ad9a;
+  box-shadow: var(--shadow);
+  padding: 2.25rem 2rem;
+  text-align: center;
+}
+
+.about-card-logo {
+  width: min(100%, 420px);
+  height: auto;
+  margin: 0 auto 1.35rem;
+}
+
+.about-card-copy {
+  margin: 0 auto;
+  max-width: 28rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.about-card-actions {
+  margin-top: 1.35rem;
+  display: flex;
+  justify-content: center;
+}
+
+.about-card .button-primary:hover,
+.about-card .button-primary:focus-visible {
+  background: #000;
+  border-color: #000;
+}
+
 .two-col {
   grid-template-columns: 0.9fr 1.1fr;
   align-items: center;
