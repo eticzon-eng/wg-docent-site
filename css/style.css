@@ -938,7 +938,7 @@ a {
 .two-col > .button-row {
   grid-column: 1 / -1;
   margin-top: 0;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
 }
 
 .eyebrow {
@@ -2122,11 +2122,6 @@ a {
   .shop-card-actions .shop-banner-etsy {
     width: 100%;
     justify-content: center;
-  }
-
-  .hero-grid > .button-row,
-  .two-col > .button-row {
-    flex-wrap: wrap;
   }
 
   .header-inner {
