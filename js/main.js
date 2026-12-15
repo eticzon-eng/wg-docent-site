@@ -108,12 +108,33 @@ setupBuyLinks("[data-hardcover]", HARDCOVER_URL, HARDCOVER_LABEL);
     return lightbox.classList.contains("is-open");
   }
 
+  function setVideoDimensions(width, height) {
+    if (!video) return;
+    if (width > 0 && height > 0) {
+      video.width = width;
+      video.height = height;
+      video.style.setProperty("--video-ratio", width + " / " + height);
+    } else {
+      video.removeAttribute("width");
+      video.removeAttribute("height");
+      video.style.removeProperty("--video-ratio");
+    }
+  }
+
   function stopVideo() {
     if (!video) return;
     video.pause();
     video.removeAttribute("src");
+    video.removeAttribute("poster");
+    setVideoDimensions(0, 0);
     video.load();
   }
+
+  video?.addEventListener("loadedmetadata", function () {
+    if (video.videoWidth && video.videoHeight) {
+      setVideoDimensions(video.videoWidth, video.videoHeight);
+    }
+  });
 
   function show(index) {
     if (index < 0 || index >= items.length) return;
@@ -128,8 +149,11 @@ setupBuyLinks("[data-hardcover]", HARDCOVER_URL, HARDCOVER_LABEL);
       const poster = button.querySelector("img");
       const src = button.getAttribute("data-reel-src");
       if (!video || !src) return;
+      const posterWidth = Number(poster?.getAttribute("width")) || poster?.naturalWidth || 1080;
+      const posterHeight = Number(poster?.getAttribute("height")) || poster?.naturalHeight || 1920;
       lightbox.classList.add("is-reel");
       if (image) image.alt = "";
+      setVideoDimensions(posterWidth, posterHeight);
       video.poster = poster ? (poster.currentSrc || poster.src) : "";
       video.setAttribute("aria-label", captionText || "Reel");
       video.src = src;

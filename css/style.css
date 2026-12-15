@@ -1406,6 +1406,28 @@ a {
   min-width: 0;
 }
 
+.reel-grid .reel-card-landscape {
+  flex: 0 0 min(calc(152px * 2 + 0.85rem), 100%);
+  width: min(calc(152px * 2 + 0.85rem), 100%);
+  max-width: 100%;
+}
+
+.reel-card-landscape .reel-thumb img {
+  aspect-ratio: 16 / 9;
+}
+
+.reel-card-landscape .reel-play {
+  left: auto;
+  top: auto;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  transform: none;
+}
+
+.reel-card-4x5 .reel-thumb img {
+  aspect-ratio: 4 / 5;
+}
+
 .reel-thumb {
   position: relative;
   display: block;
@@ -1504,10 +1526,12 @@ a {
 
 .lightbox-video {
   display: none;
-  max-width: min(calc(100vw - 6rem), calc((100vh - 7.5rem) * 9 / 16));
-  max-height: calc(100vh - 7.5rem);
-  width: auto;
+  width: min(960px, calc(100vw - 6rem), calc((100vh - 8.5rem) * var(--video-ratio, 9 / 16)));
+  max-width: min(960px, calc(100vw - 6rem));
+  max-height: calc(100vh - 8.5rem);
   height: auto;
+  aspect-ratio: var(--video-ratio, 9 / 16);
+  object-fit: contain;
   background: #111;
 }
 
