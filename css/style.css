@@ -1332,24 +1332,57 @@ a {
   color: var(--muted);
 }
 
-.gallery-page {
-  grid-template-columns: repeat(auto-fill, 152px);
-  justify-content: start;
-  gap: 0.85rem;
+.gallery-page,
+.reel-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.9rem;
+  align-items: stretch;
 }
 
-.gallery-thumb {
+.gallery-page figure,
+.reel-grid .reel-card {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  text-align: left;
+}
+
+.gallery-thumb,
+.reel-thumb {
+  position: relative;
   display: block;
   width: 100%;
+  aspect-ratio: 1 / 1;
   padding: 0;
   border: 0;
-  background: transparent;
-  cursor: zoom-in;
+  overflow: hidden;
   line-height: 0;
 }
 
-.gallery-thumb img {
+.gallery-thumb {
+  background: white;
+  cursor: zoom-in;
+}
+
+.reel-thumb {
+  background: var(--ink);
+  cursor: pointer;
+}
+
+.gallery-thumb img,
+.reel-thumb img {
   width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: var(--thumb-pos, center);
   pointer-events: none;
   transition: opacity 0.15s ease;
 }
@@ -1359,7 +1392,13 @@ a {
   opacity: 0.92;
 }
 
-.gallery-thumb:focus-visible {
+.reel-thumb:hover img,
+.reel-thumb:focus-visible img {
+  opacity: 0.88;
+}
+
+.gallery-thumb:focus-visible,
+.reel-thumb:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
@@ -1390,84 +1429,24 @@ a {
   text-align: left;
 }
 
-.reel-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  align-items: flex-start;
-  gap: 0.85rem;
-}
-
-.reel-grid .reel-card {
-  margin: 0;
-  flex: 0 0 152px;
-  width: 152px;
-  max-width: 152px;
-  min-width: 0;
-}
-
-.reel-grid .reel-card-landscape {
-  flex: 0 0 min(calc(152px * 2 + 0.85rem), 100%);
-  width: min(calc(152px * 2 + 0.85rem), 100%);
-  max-width: 100%;
-}
-
-.reel-card-landscape .reel-thumb img {
-  aspect-ratio: 16 / 9;
-}
-
-.reel-card-landscape .reel-play {
-  left: auto;
-  top: auto;
-  right: 0.65rem;
-  bottom: 0.65rem;
-  transform: none;
-}
-
-.reel-card-4x5 .reel-thumb img {
-  aspect-ratio: 4 / 5;
-}
-
-.reel-thumb {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: var(--ink);
-  cursor: pointer;
-  line-height: 0;
-}
-
-.reel-thumb img {
-  width: 100%;
-  aspect-ratio: 9 / 16;
-  object-fit: cover;
-  pointer-events: none;
-  transition: opacity 0.15s ease;
-}
-
-.reel-thumb:hover img,
-.reel-thumb:focus-visible img {
-  opacity: 0.88;
-}
-
-.reel-thumb:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-
 .reel-play {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 2.35rem;
-  height: 2.35rem;
-  transform: translate(-50%, -50%);
+  right: 0.6rem;
+  bottom: 0.6rem;
+  width: 2.3rem;
+  height: 2.3rem;
   border-radius: 50%;
-  background: rgba(26, 26, 26, 0.78);
+  background: rgba(26, 26, 26, 0.8);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 6px 16px rgba(26, 26, 26, 0.28);
   pointer-events: none;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.reel-thumb:hover .reel-play,
+.reel-thumb:focus-visible .reel-play {
+  transform: scale(1.06);
+  background: rgba(26, 26, 26, 0.92);
 }
 
 .reel-play::before {
@@ -1477,14 +1456,16 @@ a {
   top: 50%;
   transform: translate(-50%, -50%);
   border-style: solid;
-  border-width: 0.4rem 0 0.4rem 0.68rem;
+  border-width: 0.38rem 0 0.38rem 0.64rem;
   border-color: transparent transparent transparent #fff;
 }
 
+.gallery-page figcaption,
 .reel-card figcaption {
-  padding: 0.75rem 0.9rem;
+  padding: 0.7rem 0.85rem;
   font-family: "Helvetica Neue", Arial, sans-serif;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
   color: var(--muted);
 }
 
@@ -2030,6 +2011,11 @@ a {
 }
 
 @media (max-width: 950px) {
+  .gallery-page,
+  .reel-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .header-inner {
     flex-wrap: wrap;
     row-gap: 0.65rem;
@@ -2216,6 +2202,20 @@ a {
 
   .connect-banner-actions {
     width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery-page,
+  .reel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .gallery-page figcaption,
+  .reel-card figcaption {
+    padding: 0.6rem 0.7rem;
+    font-size: 0.8rem;
   }
 }
 
