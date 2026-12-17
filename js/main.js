@@ -155,14 +155,14 @@ setupBuyLinks("[data-hardcover]", HARDCOVER_URL, HARDCOVER_LABEL);
       if (image) image.alt = "";
       setVideoDimensions(posterWidth, posterHeight);
       video.poster = poster ? (poster.currentSrc || poster.src) : "";
-      video.setAttribute("aria-label", captionText || "Reel");
+      video.setAttribute("aria-label", captionText || "Video");
       video.src = src;
       const playAttempt = video.play();
       if (playAttempt && typeof playAttempt.catch === "function") {
         playAttempt.catch(function () {});
       }
-      if (prevButton) prevButton.setAttribute("aria-label", "Previous reel");
-      if (nextButton) nextButton.setAttribute("aria-label", "Next reel");
+      if (prevButton) prevButton.setAttribute("aria-label", "Previous video");
+      if (nextButton) nextButton.setAttribute("aria-label", "Next video");
     } else {
       const img = button.querySelector("img");
       if (!img || !image) return;
