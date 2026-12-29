@@ -125,8 +125,28 @@
 
     <section class="section section-alt" id="videos" aria-labelledby="videos-heading">
       <div class="section-inner">
-        <h2 id="videos-heading">Videos</h2>
+        <div class="videos-header">
+          <h2 id="videos-heading">Videos</h2>
+          <a class="videos-youtube-cta" href="https://www.youtube.com/@WizardHatBooks" target="_blank" rel="noopener noreferrer">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            Subscribe on YouTube (@WizardHatBooks)
+          </a>
+        </div>
         <div class="reel-grid" data-reels>
+          <figure class="reel-card reel-card-youtube" data-youtube-short="0j8JL5fVzys">
+            <button class="reel-thumb" type="button" data-reel-open data-youtube-id="0j8JL5fVzys" data-youtube-url="https://www.youtube.com/shorts/0j8JL5fVzys" data-youtube-title="Rated 5.0 Stars — A Gay Fable About Grief That Makes You Laugh Again" aria-label="Play YouTube Short: Rated 5.0 Stars — A Gay Fable About Grief That Makes You Laugh Again">
+              <img src="assets/gallery/reel-rated-5-stars-gay-fable-short.jpg" alt="YouTube Short thumbnail: Silas and the Wizard by W.G. Docent, rated 5.0 stars on Goodreads and Amazon, with illustrated border and open book pages" width="1080" height="1920" style="--thumb-pos: 50% 24%">
+              <span class="reel-badge-youtube" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                Short
+              </span>
+              <span class="reel-play" aria-hidden="true"></span>
+            </button>
+            <figcaption>
+              <span data-reel-caption>Rated 5.0 Stars — A Gay Fable About Grief That Makes You Laugh Again.</span>
+              <a class="reel-yt-link" href="https://www.youtube.com/shorts/0j8JL5fVzys" target="_blank" rel="noopener noreferrer">Watch on YouTube &rarr;</a>
+            </figcaption>
+          </figure>
           <figure class="reel-card" data-post="2203">
             <button class="reel-thumb" type="button" data-reel-open data-reel-src="assets/gallery/reel-silas-wizard-christmas.mp4" aria-label="Play video: A Silas and Wizard Christmas — an illustrated holiday short story.">
               <img src="assets/gallery/reel-silas-wizard-christmas.jpg" alt="" width="1920" height="1080">
@@ -377,7 +397,24 @@
     <figure class="lightbox-figure">
       <img class="lightbox-image" src="" alt="" data-lightbox-image>
       <video class="lightbox-video" data-lightbox-video controls playsinline preload="none"></video>
+      <iframe
+        class="lightbox-youtube"
+        data-lightbox-youtube
+        title="YouTube Short"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
       <figcaption class="lightbox-caption" data-lightbox-caption></figcaption>
+      <div class="lightbox-actions" data-lightbox-actions hidden>
+        <a class="lightbox-action-link" data-lightbox-youtube-link href="https://www.youtube.com/shorts/0j8JL5fVzys" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          Watch on YouTube
+        </a>
+        <a class="lightbox-action-link lightbox-action-channel" href="https://www.youtube.com/@WizardHatBooks" target="_blank" rel="noopener noreferrer">
+          Subscribe to @WizardHatBooks &rarr;
+        </a>
+      </div>
     </figure>
   </div>
 
