@@ -92,6 +92,9 @@ setupBuyLinks("[data-hardcover]", HARDCOVER_URL, HARDCOVER_LABEL);
 
   const image = lightbox.querySelector("[data-lightbox-image]");
   const video = lightbox.querySelector("[data-lightbox-video]");
+  const youtubeFrame = lightbox.querySelector("[data-lightbox-youtube]");
+  const actions = lightbox.querySelector("[data-lightbox-actions]");
+  const youtubeLink = lightbox.querySelector("[data-lightbox-youtube-link]");
   const caption = lightbox.querySelector("[data-lightbox-caption]");
   const closeButton = lightbox.querySelector("[data-lightbox-close]");
   const prevButton = lightbox.querySelector("[data-lightbox-prev]");
@@ -130,6 +133,14 @@ setupBuyLinks("[data-hardcover]", HARDCOVER_URL, HARDCOVER_LABEL);
     video.load();
   }
 
+  function stopYoutube() {
+    if (youtubeFrame) {
+      youtubeFrame.removeAttribute("src");
+      youtubeFrame.style.removeProperty("--video-ratio");
+    }
+    if (actions) actions.hidden = true;
+  }
+
   video?.addEventListener("loadedmetadata", function () {
     if (video.videoWidth && video.videoHeight) {
       setVideoDimensions(video.videoWidth, video.videoHeight);
@@ -141,16 +152,38 @@ setupBuyLinks("[data-hardcover]", HARDCOVER_URL, HARDCOVER_LABEL);
     currentIndex = index;
     const button = items[index];
     const figure = button.closest("figure");
-    const captionText = figure ? (figure.querySelector("figcaption")?.textContent || "") : "";
+    const captionEl = figure ? (figure.querySelector("[data-reel-caption]") || figure.querySelector("figcaption")) : null;
+    const captionText = captionEl ? captionEl.textContent.trim() : "";
     const isReel = button.hasAttribute("data-reel-open");
+    const youtubeId = button.getAttribute("data-youtube-id");
     caption.textContent = captionText;
 
-    if (isReel) {
+    if (isReel && youtubeId) {
+      if (!youtubeFrame) return;
+      const poster = button.querySelector("img");
+      const posterWidth = Number(poster?.getAttribute("width")) || poster?.naturalWidth || 1080;
+      const posterHeight = Number(poster?.getAttribute("height")) || poster?.naturalHeight || 1920;
+      const ytUrl = button.getAttribute("data-youtube-url") || ("https://www.youtube.com/shorts/" + encodeURIComponent(youtubeId));
+      const ytTitle = button.getAttribute("data-youtube-title") || captionText || "YouTube Short";
+      stopVideo();
+      lightbox.classList.remove("is-reel");
+      lightbox.classList.add("is-youtube");
+      if (image) image.alt = "";
+      youtubeFrame.style.setProperty("--video-ratio", posterWidth + " / " + posterHeight);
+      youtubeFrame.title = ytTitle;
+      youtubeFrame.src = "https://www.youtube.com/embed/" + encodeURIComponent(youtubeId) + "?autoplay=1&rel=0";
+      if (youtubeLink) youtubeLink.href = ytUrl;
+      if (actions) actions.hidden = false;
+      if (prevButton) prevButton.setAttribute("aria-label", "Previous video");
+      if (nextButton) nextButton.setAttribute("aria-label", "Next video");
+    } else if (isReel) {
       const poster = button.querySelector("img");
       const src = button.getAttribute("data-reel-src");
       if (!video || !src) return;
       const posterWidth = Number(poster?.getAttribute("width")) || poster?.naturalWidth || 1080;
       const posterHeight = Number(poster?.getAttribute("height")) || poster?.naturalHeight || 1920;
+      stopYoutube();
+      lightbox.classList.remove("is-youtube");
       lightbox.classList.add("is-reel");
       if (image) image.alt = "";
       setVideoDimensions(posterWidth, posterHeight);
@@ -166,6 +199,8 @@ setupBuyLinks("[data-hardcover]", HARDCOVER_URL, HARDCOVER_LABEL);
     } else {
       const img = button.querySelector("img");
       if (!img || !image) return;
+      stopYoutube();
+      lightbox.classList.remove("is-youtube");
       lightbox.classList.remove("is-reel");
       stopVideo();
       image.src = img.currentSrc || img.src;
@@ -185,9 +220,11 @@ setupBuyLinks("[data-hardcover]", HARDCOVER_URL, HARDCOVER_LABEL);
     lightbox.hidden = true;
     lightbox.classList.remove("is-open");
     lightbox.classList.remove("is-reel");
+    lightbox.classList.remove("is-youtube");
     lightbox.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
     stopVideo();
+    stopYoutube();
     if (image) {
       image.removeAttribute("src");
       image.alt = "";

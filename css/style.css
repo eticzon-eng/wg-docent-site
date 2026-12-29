@@ -1332,6 +1332,57 @@ a {
   color: var(--muted);
 }
 
+.videos-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.videos-header h2 {
+  margin: 0;
+}
+
+.videos-youtube-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.52rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: white;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.videos-youtube-cta svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  display: block;
+  flex-shrink: 0;
+  color: #cc0000;
+  transition: color 0.15s ease;
+}
+
+.videos-youtube-cta:hover,
+.videos-youtube-cta:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-1px);
+}
+
+.videos-youtube-cta:hover svg,
+.videos-youtube-cta:focus-visible svg {
+  color: #ff4e45;
+}
+
 .gallery-page,
 .reel-grid {
   display: grid;
@@ -1342,6 +1393,8 @@ a {
 
 .gallery-page figure,
 .reel-grid .reel-card {
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: none;
   min-width: 0;
@@ -1429,6 +1482,34 @@ a {
   text-align: left;
 }
 
+.reel-badge-youtube {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.56rem;
+  border-radius: 999px;
+  background: rgba(26, 26, 26, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.reel-badge-youtube svg {
+  width: 0.85rem;
+  height: 0.85rem;
+  display: block;
+  flex-shrink: 0;
+  color: #ff4e45;
+}
+
 .reel-play {
   position: absolute;
   right: 0.6rem;
@@ -1462,11 +1543,30 @@ a {
 
 .gallery-page figcaption,
 .reel-card figcaption {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.45rem;
   padding: 0.7rem 0.85rem;
   font-family: "Helvetica Neue", Arial, sans-serif;
   font-size: 0.84rem;
   line-height: 1.45;
   color: var(--muted);
+}
+
+.reel-yt-link {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.reel-yt-link:hover,
+.reel-yt-link:focus-visible {
+  opacity: 0.72;
 }
 
 .lightbox {
@@ -1516,11 +1616,33 @@ a {
   background: #111;
 }
 
-.lightbox.is-reel .lightbox-image {
+.lightbox-youtube {
+  display: none;
+  width: min(960px, calc(100vw - 6rem), calc((100vh - 11.5rem) * var(--video-ratio, 9 / 16)));
+  max-width: min(960px, calc(100vw - 6rem));
+  max-height: calc(100vh - 11.5rem);
+  height: auto;
+  aspect-ratio: var(--video-ratio, 9 / 16);
+  border: 0;
+  border-radius: 8px;
+  background: #111;
+}
+
+.lightbox.is-reel .lightbox-image,
+.lightbox.is-reel .lightbox-youtube {
   display: none;
 }
 
 .lightbox.is-reel .lightbox-video {
+  display: block;
+}
+
+.lightbox.is-youtube .lightbox-image,
+.lightbox.is-youtube .lightbox-video {
+  display: none;
+}
+
+.lightbox.is-youtube .lightbox-youtube {
   display: block;
 }
 
@@ -1531,6 +1653,48 @@ a {
   font-size: 0.95rem;
   text-align: center;
   max-width: 36rem;
+}
+
+.lightbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.lightbox-actions[hidden] {
+  display: none;
+}
+
+.lightbox-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(250, 248, 244, 0.45);
+  border-radius: 999px;
+  color: var(--paper);
+  text-decoration: none;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.lightbox-action-link svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  display: block;
+  flex-shrink: 0;
+  color: #ff4e45;
+}
+
+.lightbox-action-link:hover,
+.lightbox-action-link:focus-visible {
+  background: rgba(250, 248, 244, 0.12);
+  border-color: rgba(250, 248, 244, 0.8);
 }
 
 .lightbox-close,
@@ -2206,6 +2370,11 @@ a {
 }
 
 @media (max-width: 640px) {
+  .videos-youtube-cta {
+    padding: 0.48rem 0.88rem;
+    font-size: 0.82rem;
+  }
+
   .gallery-page,
   .reel-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
