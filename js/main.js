@@ -133,9 +133,25 @@ setupBuyLinks("[data-hardcover]", HARDCOVER_URL, HARDCOVER_LABEL);
     video.load();
   }
 
+  function resolveYoutubeAspect(button) {
+    const aspect = (button.getAttribute("data-youtube-aspect") || "").trim().toLowerCase();
+    if (aspect === "16x9" || aspect === "16:9" || aspect === "landscape") {
+      return { key: "16x9", ratio: "16 / 9" };
+    }
+    if (aspect === "9x16" || aspect === "9:16" || aspect === "portrait") {
+      return { key: "9x16", ratio: "9 / 16" };
+    }
+    const ytUrl = button.getAttribute("data-youtube-url") || "";
+    if (/\/shorts\//i.test(ytUrl)) {
+      return { key: "9x16", ratio: "9 / 16" };
+    }
+    return { key: "16x9", ratio: "16 / 9" };
+  }
+
   function stopYoutube() {
     if (youtubeFrame) {
       youtubeFrame.removeAttribute("src");
+      youtubeFrame.removeAttribute("data-aspect");
       youtubeFrame.style.removeProperty("--video-ratio");
     }
     if (actions) actions.hidden = true;
@@ -160,16 +176,18 @@ setupBuyLinks("[data-hardcover]", HARDCOVER_URL, HARDCOVER_LABEL);
 
     if (isReel && youtubeId) {
       if (!youtubeFrame) return;
-      const poster = button.querySelector("img");
-      const posterWidth = Number(poster?.getAttribute("width")) || poster?.naturalWidth || 1080;
-      const posterHeight = Number(poster?.getAttribute("height")) || poster?.naturalHeight || 1920;
-      const ytUrl = button.getAttribute("data-youtube-url") || ("https://www.youtube.com/shorts/" + encodeURIComponent(youtubeId));
-      const ytTitle = button.getAttribute("data-youtube-title") || captionText || "YouTube Short";
+      const aspect = resolveYoutubeAspect(button);
+      const defaultUrl = aspect.key === "9x16"
+        ? "https://www.youtube.com/shorts/" + encodeURIComponent(youtubeId)
+        : "https://www.youtube.com/watch?v=" + encodeURIComponent(youtubeId);
+      const ytUrl = button.getAttribute("data-youtube-url") || defaultUrl;
+      const ytTitle = button.getAttribute("data-youtube-title") || captionText || "YouTube video";
       stopVideo();
       lightbox.classList.remove("is-reel");
       lightbox.classList.add("is-youtube");
       if (image) image.alt = "";
-      youtubeFrame.style.setProperty("--video-ratio", posterWidth + " / " + posterHeight);
+      youtubeFrame.setAttribute("data-aspect", aspect.key);
+      youtubeFrame.style.setProperty("--video-ratio", aspect.ratio);
       youtubeFrame.title = ytTitle;
       youtubeFrame.src = "https://www.youtube.com/embed/" + encodeURIComponent(youtubeId) + "?autoplay=1&rel=0";
       if (youtubeLink) youtubeLink.href = ytUrl;
