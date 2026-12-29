@@ -1411,6 +1411,7 @@ a {
 .reel-thumb {
   position: relative;
   display: block;
+  flex-shrink: 0;
   width: 100%;
   aspect-ratio: 1 / 1;
   padding: 0;
@@ -1618,14 +1619,23 @@ a {
 
 .lightbox-youtube {
   display: none;
-  width: min(960px, calc(100vw - 6rem), calc((100vh - 11.5rem) * var(--video-ratio, 9 / 16)));
+  --video-ratio: 16 / 9;
+  width: min(960px, calc(100vw - 6rem), calc((100vh - 11.5rem) * var(--video-ratio)));
   max-width: min(960px, calc(100vw - 6rem));
   max-height: calc(100vh - 11.5rem);
   height: auto;
-  aspect-ratio: var(--video-ratio, 9 / 16);
+  aspect-ratio: var(--video-ratio);
   border: 0;
   border-radius: 8px;
   background: #111;
+}
+
+.lightbox-youtube[data-aspect="16x9"] {
+  --video-ratio: 16 / 9;
+}
+
+.lightbox-youtube[data-aspect="9x16"] {
+  --video-ratio: 9 / 16;
 }
 
 .lightbox.is-reel .lightbox-image,
@@ -2385,6 +2395,19 @@ a {
   .reel-card figcaption {
     padding: 0.6rem 0.7rem;
     font-size: 0.8rem;
+  }
+
+  .lightbox-nav {
+    font-size: 2.25rem;
+    padding: 0.5rem 0.45rem;
+  }
+
+  .lightbox-prev {
+    left: 0.25rem;
+  }
+
+  .lightbox-next {
+    right: 0.25rem;
   }
 }
 
